@@ -108,12 +108,29 @@ button { cursor: pointer; touch-action: manipulation; }   /* 빨리 두 번 눌�
 .box i, .box em { flex: none; font-style: normal; font-size: 13px; color: var(--muted); }
 .box b { flex: none; font-size: 13.5px; font-weight: 800; }
 
-.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; }
+.rooms .box { height: 50px; }
+.rooms .box input { font-size: 18px; }
+.rooms .box input::placeholder { font-size: 15px; }
+.rooms + .btns { margin-top: 14px; }
+.rooms + .btns .btn { height: 48px; }
+[data-panel="calculator"] .card { padding: 14px 12px; }
+[data-panel="calculator"] .res-row { padding: 9px 2px; }
 
 /* ===== 양식 탭 매트: 80매트는 화살표로 크게, 나머지는 한 줄에 하나(장수 + 단가) ===== */
 .mats { display: grid; gap: 6px; }
 .mat-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px; padding: 9px; border-radius: 13px; background: var(--main-soft); }
-.mat-main > b { padding-left: 3px; font-size: 19px; font-weight: 800; }
+/* 매트 이름 앞 체크: 켜면 견적서에 들어감, 끄면 빠지고 흐리게 */
+.mat-on {
+    display: flex; align-items: center; gap: 6px; min-width: 0; height: 100%; padding: 0; border: 0; background: none;
+    font-size: 14.5px; font-weight: 800; white-space: nowrap; text-align: left;
+}
+.mat-on svg { flex: none; width: 20px; height: 20px; padding: 3px; border: 1.5px solid var(--main); border-radius: 6px; background: var(--main); fill: none; stroke: #fff; stroke-width: 3; }
+.mat-on[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.mat-on[aria-pressed="false"] svg { border-color: var(--muted); background: #fff; stroke: transparent; }
+.mat-on[aria-pressed="false"] ~ .box { opacity: .45; }
+.mat-main .mat-on { min-height: 40px; font-size: 19px; }
+.mat-main .mat-on svg { width: 23px; height: 23px; }
 .mat-main .price { justify-self: end; width: 158px; }
 .stepper { grid-column: 1 / -1; display: grid; grid-template-columns: 46px 46px minmax(0, 1fr) 46px 46px; gap: 5px; }
 .stepper .box { height: 54px; padding: 0 6px; background: #fff; }
@@ -127,8 +144,7 @@ button { cursor: pointer; touch-action: manipulation; }   /* 빨리 두 번 눌�
 .step:active { transform: scale(.94); }
 .step svg { width: 15px; height: 10px; fill: currentColor; }
 .step.down { background: var(--card); color: var(--main-deep); box-shadow: inset 0 0 0 1.5px var(--line); }
-.mat-row { display: grid; grid-template-columns: 62px minmax(0, 84px) minmax(0, 1fr); align-items: center; gap: 6px; }
-.mat-row > b { padding-left: 3px; font-size: 14.5px; font-weight: 800; white-space: nowrap; }
+.mat-row { display: grid; grid-template-columns: 84px minmax(0, 76px) minmax(0, 1fr); align-items: center; gap: 6px; }
 .price input { text-align: right; }
 .price.changed { border-color: var(--main); background: #fff; }   /* 기본 단가와 다르면 테두리로 표시 */
 
@@ -198,7 +214,8 @@ button { cursor: pointer; touch-action: manipulation; }   /* 빨리 두 번 눌�
     .btns.three .btn { font-size: 14px; }
     .stepper { grid-template-columns: 40px 40px minmax(0, 1fr) 40px 40px; gap: 4px; }
     .mat-main .price { width: 146px; }
-    .mat-row { grid-template-columns: 56px minmax(0, 74px) minmax(0, 1fr); }
+    .mat-row { grid-template-columns: 80px minmax(0, 68px) minmax(0, 1fr); gap: 5px; }
+    .mat-row .price i { display: none; }
     .res-val span { min-width: 76px; font-size: 12.5px; }
 }
 
@@ -261,6 +278,10 @@ button { cursor: pointer; touch-action: manipulation; }   /* 빨리 두 번 눌�
 [data-brand="tori"] .quote-table td b { font-size: 19px; }
 [data-brand="tori"] .quote-table td small { font-size: 16px; color: #7A644C; }
 [data-brand="tori"] .quote-table .qty { font-size: 20px; font-weight: 700; }
+[data-brand="tori"] .quote-table[data-rows="3"] td { padding-top: 16px; padding-bottom: 16px; }
+[data-brand="tori"] .quote-table[data-rows="2"] td { padding-top: 26px; padding-bottom: 26px; }
+[data-brand="tori"] .quote-table[data-rows="1"] td { padding-top: 48px; padding-bottom: 48px; }
+[data-brand="tori"] .quote-table:is([data-rows="1"], [data-rows="2"]) :is(td b, .qty, td:last-child) { font-size: 21.5px; }
 [data-brand="tori"] .quote-note { padding: 11px 4px 0; border-top: 2px dashed #EDD898; font-size: 16px; line-height: 1.5; text-align: center; color: #6B4E33; }
 [data-brand="tori"] .quote-foot { font-size: 16px; line-height: 1.55; color: #6B4E33; }
 [data-brand="tori"] .quote-phone { margin-top: 4px; font-size: 22px; font-weight: 700; line-height: 1.3; color: #3F7628; }
@@ -279,75 +300,82 @@ button { cursor: pointer; touch-action: manipulation; }   /* 빨리 두 번 눌�
 [data-brand="wooa"] .quote-table td b { font-size: 18.5px; font-weight: 800; }
 [data-brand="wooa"] .quote-table td small { margin-top: 2px; font-size: 15.5px; color: #746C6A; }
 [data-brand="wooa"] .quote-table .qty { font-size: 19px; font-weight: 800; }
+[data-brand="wooa"] .quote-table[data-rows="1"] td { padding-top: 32px; padding-bottom: 32px; }
+[data-brand="wooa"] .quote-table[data-rows="1"] :is(td b, .qty, td:last-child) { font-size: 21px; }
 [data-brand="wooa"] .quote-note { font-size: 15.5px; font-weight: 700; line-height: 1.55; }
 [data-brand="wooa"] .quote-phone { font-size: 22px; font-weight: 800; letter-spacing: 1px; line-height: 1.3; }
 
-/* ===== 컴퓨터·태블릿: 전부 크게 (min-height는 폰을 가로로 눕힌 경우를 빼려고) ===== */
+/* ===== 컴퓨터·태블릿: 폰보다 조금 크게 (min-height는 폰을 가로로 눕힌 경우를 빼려고) ===== */
 @media (min-width: 760px) and (min-height: 480px) {
-    body { font-size: 19px; }
-    .app { max-width: 780px; padding-left: 24px; padding-right: 24px; padding-bottom: 110px; }
-    .top { gap: 24px; margin: 0 -24px; padding: 18px 24px 12px; }
-    .brand-logo { height: 58px; }
-    [data-brand="wooa"] .brand-logo { height: 76px; margin: -9px -5px; }
-    .tabs { gap: 5px; padding: 5px; border-radius: 19px; }
-    .tabs button { padding: 14px 8px; border-radius: 15px; font-size: 23px; }
+    body { font-size: 16px; }
+    .app { max-width: 620px; padding-left: 18px; padding-right: 18px; padding-bottom: 84px; }
+    .top { gap: 18px; margin: 0 -18px; padding: 12px 18px 8px; }
+    .brand-logo { height: 44px; }
+    [data-brand="wooa"] .brand-logo { height: 57px; margin: -7px -4px; }
+    .tabs { gap: 4px; padding: 4px; border-radius: 14px; }
+    .tabs button { padding: 10px 6px; border-radius: 11px; font-size: 17.5px; }
 
-    .card { margin-top: 14px; padding: 22px; border-radius: 24px; scroll-margin-top: 112px; }
-    .box { gap: 5px; height: 62px; padding: 0 14px; border-radius: 15px; border-width: 2px; }
-    .box input { font-size: 25px; }
-    .box input::placeholder { font-size: 21px; }
-    .box i, .box em { font-size: 19px; }
-    .rooms, .mats, .chips { gap: 10px; }
+    .card { margin-top: 10px; padding: 15px; border-radius: 18px; scroll-margin-top: 84px; }
+    .box { gap: 4px; height: 46px; padding: 0 11px; border-radius: 11px; }
+    .box input { font-size: 19px; }
+    .box input::placeholder { font-size: 16px; }
+    .box i, .box em { font-size: 14.5px; }
+    .mats, .chips { gap: 8px; }
+    [data-panel="calculator"] .card { padding: 16px 15px; }
 
-    .mat-main { gap: 14px; padding: 18px; border-radius: 20px; }
-    .mat-main > b { font-size: 30px; }
-    .mat-main .price { width: 250px; }
-    .stepper { grid-template-columns: 82px 82px minmax(0, 1fr) 82px 82px; gap: 9px; }
-    .stepper .box, .step { height: 88px; }
-    .stepper .box input { font-size: 42px; }
-    .stepper .box em { font-size: 24px; }
-    .step { gap: 6px; border-radius: 17px; font-size: 25px; }
-    .step svg { width: 24px; height: 16px; }
-    .mat-row { grid-template-columns: 104px minmax(0, 150px) minmax(0, 1fr); gap: 10px; }
-    .mat-row > b { font-size: 23px; }
+    .mat-main { gap: 10px; padding: 13px; border-radius: 15px; }
+    .mat-main .price { width: 188px; }
+    .stepper { grid-template-columns: 62px 62px minmax(0, 1fr) 62px 62px; gap: 7px; }
+    .stepper .box, .step { height: 64px; }
+    .stepper .box input { font-size: 32px; }
+    .stepper .box em { font-size: 18px; }
+    .step { gap: 5px; border-radius: 13px; font-size: 18.5px; }
+    .step svg { width: 18px; height: 12px; }
+    .mat-on { gap: 9px; font-size: 17.5px; }
+    .mat-on svg { width: 23px; height: 23px; }
+    .mat-main .mat-on { font-size: 23px; }
+    .mat-main .mat-on svg { width: 27px; height: 27px; }
+    .mat-row { grid-template-columns: 106px minmax(0, 104px) minmax(0, 1fr); gap: 8px; }
 
-    .chip { min-height: 58px; border-width: 2px; border-radius: 15px; font-size: 22px; }
-    .btns { grid-template-columns: 1fr 130px; gap: 10px; margin-top: 14px; }
-    .btns.three { grid-template-columns: 130px 1fr 130px; }
+    .chip { min-height: 42px; border-radius: 11px; font-size: 16.5px; }
+    .btns { grid-template-columns: 1fr 98px; gap: 8px; margin-top: 10px; }
+    .btns.three { grid-template-columns: 98px 1fr 98px; }
     .btns.quote-btns { grid-template-columns: 1fr 1fr; }
-    .btn { height: 68px; border-radius: 18px; font-size: 23px; }
-    .btn.accent { height: 64px; margin-top: 10px; }
-    .btn.check { gap: 9px; }
-    .btn.check svg { width: 25px; height: 25px; padding: 3px; border-radius: 7px; }
+    .btn { height: 50px; border-radius: 13px; font-size: 17.5px; }
+    .btn.accent { height: 47px; margin-top: 8px; }
+    .btn.check { gap: 7px; }
+    .btn.check svg { width: 20px; height: 20px; }
 
-    .res-row { padding: 11px 4px; }
-    .res-name b { font-size: 23px; }
-    .res-name span { margin-left: 9px; font-size: 18px; }
-    .res-val { gap: 14px; }
-    .res-val b { font-size: 29px; }
-    .res-val b small { font-size: 20px; }
-    .res-val span { min-width: 136px; font-size: 21px; }
+    .res-row { padding: 8px 3px; }
+    .res-name b { font-size: 17.5px; }
+    .res-name span { margin-left: 7px; font-size: 14px; }
+    .res-val { gap: 11px; }
+    .res-val b { font-size: 22px; }
+    .res-val b small { font-size: 15px; }
+    .res-val span { min-width: 102px; font-size: 16px; }
 
-    [data-panel="message"] .card { max-width: 780px; margin-left: auto; margin-right: auto; }
-    .msgs { gap: 12px; }
-    .msg { min-height: 78px; border-width: 2px; border-radius: 19px; font-size: 25px; }
+    [data-panel="message"] .card { max-width: 584px; margin-left: auto; margin-right: auto; }
+    .msgs { gap: 9px; }
+    .msg { min-height: 58px; font-size: 19px; }
 
-    .foot { margin-top: 20px; font-size: 15px; }
-    .toast { bottom: 110px; padding: 16px 28px; font-size: 21px; }
-    .brand-fab { right: 26px; bottom: 26px; width: 76px; height: 76px; font-size: 20px; }
+    .foot { margin-top: 12px; font-size: 12px; }
+    .toast { bottom: 84px; padding: 12px 21px; font-size: 16px; }
+    .brand-fab { right: 20px; bottom: 20px; width: 57px; height: 57px; font-size: 15px; }
 }
 /* 넓은 컴퓨터 화면: 왼쪽에 입력·결과, 오른쪽에 견적서(계산기 탭은 결과) */
-@media (min-width: 1100px) and (min-height: 480px) {
-    .app { max-width: 1260px; }
+@media (min-width: 1000px) and (min-height: 480px) {
+    .app { max-width: 960px; padding-bottom: 16px; }
     [data-panel="calculator"], [data-panel="estimate"] {
         display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
-        gap: 0 20px; align-items: start;
+        gap: 0 14px; align-items: start;
     }
     [data-panel="estimate"] .est-result { grid-area: 2 / 1; }
     [data-panel="estimate"] .quote-card, [data-panel="estimate"] .side-empty { grid-area: 1 / 2 / span 2; }
+    /* 견적서가 저장 버튼까지 한 화면에 들어오게 창 높이에 맞춰 줄임 (저장되는 사진 크기는 그대로) */
+    .quote-wrap { max-width: clamp(300px, calc((100vh - 276px) * .7075), 520px); }
     .side-empty {
-        display: flex; align-items: center; justify-content: center; min-height: 300px; margin-top: 14px; padding: 24px;
-        border: 2px dashed var(--line); border-radius: 24px; color: var(--muted); font-size: 21px; font-weight: 600; text-align: center;
+        display: flex; align-items: center; justify-content: center; min-height: 220px; margin-top: 10px; padding: 18px;
+        border: 2px dashed var(--line); border-radius: 18px; color: var(--muted); font-size: 16px; font-weight: 600; text-align: center;
     }
     .card:not([hidden]) + .side-empty { display: none; }
 }
@@ -736,16 +764,18 @@ function createApp(key) {
     $('.quote-lines').innerHTML = cfg.quoteLines.map(t => `<p>${esc(t)}</p>`).join('');
     $('.quote-phone').textContent = cfg.phone;
 
-    // 양식 탭 매트 — 80매트는 화살표(10장·1장)로, 나머지는 한 줄에 하나씩. 단가도 바로 고칠 수 있음
+    // 양식 탭 매트 — 80매트는 화살표(10장·1장)로, 나머지는 한 줄에 하나씩. 단가도 바로 고칠 수 있고,
+    // 이름 앞 체크를 끄면 그 매트는 결과·복사 글·견적서에서 빠짐 (장수는 계속 같이 맞춰짐)
     const base = cfg.mats.find(m => m.key === BASE.key);
     const countBox = m => `<label class="box"><input type="number" inputmode="numeric" data-count="${m.key}" placeholder="0" aria-label="${m.name} 장수"><em>장</em></label>`;
     const priceBox = m => `<label class="box price"><i>단가</i><input type="text" inputmode="numeric" data-price="${m.key}" placeholder="${comma(m.price)}" aria-label="${m.name} 단가"><em>원</em></label>`;
+    const onBtn = m => `<button type="button" class="mat-on" data-on="${m.key}" aria-pressed="true" aria-label="${m.name} 견적서에 넣기"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.8 3.8L13.5 4.5"/></svg>${m.key}매트</button>`;
     const stepBtn = n => `<button type="button" class="step ${n > 0 ? 'up' : 'down'}" data-step="${n}" aria-label="${base.key}매트 ${Math.abs(n)}장 ${n > 0 ? '늘리기' : '줄이기'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="${n > 0 ? 'M6 0l6 8H0z' : 'M6 8L0 0h12z'}"/></svg>${Math.abs(n)}</button>`;
     $('.mats').innerHTML = `
-        <div class="mat-main"><b>${base.key}매트</b>${priceBox(base)}
+        <div class="mat-main">${onBtn(base)}${priceBox(base)}
             <div class="stepper">${stepBtn(-10)}${stepBtn(-1)}${countBox(base)}${stepBtn(1)}${stepBtn(10)}</div>
         </div>` + cfg.mats.filter(m => m !== base).map(m => `
-        <div class="mat-row"><b>${m.key}매트</b>${countBox(m)}${priceBox(m)}</div>`).join('');
+        <div class="mat-row">${onBtn(m)}${countBox(m)}${priceBox(m)}</div>`).join('');
     $('.regions').innerHTML = Object.keys(cfg.regions).map(r => `<button type="button" class="chip" data-region="${r}" aria-pressed="false">${r}</button>`).join('');
     $('.msgs').innerHTML = Object.keys(cfg.messages).map(k => `<button type="button" class="msg" data-msg="${esc(k)}">${esc(k)}</button>`).join('');
 
@@ -755,6 +785,8 @@ function createApp(key) {
     const priceOf = m => { const v = priceEl(m).value.replace(/\D/g, ''); return v ? +v : m.price; };
     const setPrice = (m, p) => { priceEl(m).value = comma(p); markPrice(m); };
     const markPrice = m => priceEl(m).closest('.box').classList.toggle('changed', priceOf(m) !== m.price);
+    const onEl = m => $(`[data-on="${m.key}"]`), isOn = m => onEl(m).getAttribute('aria-pressed') === 'true';
+    const setOn = (m, on) => onEl(m).setAttribute('aria-pressed', String(on));
     const matOf = k => cfg.mats.find(m => m.key === +k);
 
     // 매트 하나를 고치면 나머지는 같은 넓이로 바꿔서 채움
@@ -776,12 +808,12 @@ function createApp(key) {
     }
     // 고친 값 기억 + 이미 나온 결과·견적서가 있으면 바로 새 값으로
     function changed() {
-        session.set(estKey, { counts: cfg.mats.map(m => countEl(m).value), prices: cfg.mats.map(priceOf), refurb });
+        session.set(estKey, { counts: cfg.mats.map(m => countEl(m).value), prices: cfg.mats.map(priceOf), on: cfg.mats.map(isOn), refurb });
         refresh();
     }
     function defaults() {
         setBase(BASE.count);
-        cfg.mats.forEach(m => setPrice(m, m.price));
+        cfg.mats.forEach(m => { setPrice(m, m.price); setOn(m, true); });
         setRefurb(false);
     }
 
@@ -837,7 +869,7 @@ function createApp(key) {
             <div class="res-val"><b>${n}<small>장</small></b><span>${won(n * price)}</span></div>
         </div>`).join('');
     // 결과가 화면 아래에 생기면 보이게 내려줌 (넓은 컴퓨터 화면은 옆에 나란히 나오니까 안 내림)
-    const reveal = node => { if (!matchMedia('(min-width: 1100px) and (min-height: 480px)').matches && node.getBoundingClientRect().bottom > innerHeight - 60) node.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    const reveal = node => { if (!matchMedia('(min-width: 1000px) and (min-height: 480px)').matches && node.getBoundingClientRect().bottom > innerHeight - 60) node.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
     // 계산기 탭
     let calcRes = null;
@@ -861,14 +893,15 @@ function createApp(key) {
     let estRes = null, region = null;
     function refresh() {
         if (!estRes) return;
-        estRes = cfg.mats.map(m => ({ m, n: countOf(m), price: priceOf(m) }));
+        estRes = cfg.mats.filter(isOn).map(m => ({ m, n: countOf(m), price: priceOf(m) }));
         $('[data-out="est"]').innerHTML = resultHtml(estRes);
         if (!region) return;
-        // 숫자를 지우고 새로 치는 동안(0장)에는 견적서만 잠깐 감췄다가 다시 보여줌
+        // 숫자를 지우고 새로 치는 동안(0장)이나 체크를 다 껐을 때는 견적서만 잠깐 감췄다가 다시 보여줌
         if (estRes.some(x => x.n > 0)) selectRegion(region);
         else $('.quote-wrap').hidden = $('.quote-btns').hidden = true;
     }
     function calcEstimate() {
+        if (!cfg.mats.some(isOn)) return notify('견적서에 넣을 매트를 체크해 주세요');
         if (!cfg.mats.some(countOf)) return notify('매트 장수를 먼저 넣어주세요');
         estRes = [];
         refresh();
@@ -892,12 +925,18 @@ function createApp(key) {
     // 지역을 고르면 견적서 표시 (지역별 안내 문구가 견적서에 들어감)
     function selectRegion(r) {
         const rows = estRes ? estRes.filter(x => x.n > 0) : [];
-        if (!rows.length) { hideQuote(); return notify('매트 장수를 먼저 넣어주세요'); }
+        if (!rows.length) { hideQuote(); return notify(cfg.mats.some(isOn) ? '매트 장수를 먼저 넣어주세요' : '견적서에 넣을 매트를 체크해 주세요'); }
         region = r;
         $$('.regions .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.region === r)));
         $('.quote-body').innerHTML = rows.map(({ m, n, price }) =>
             `<tr><td><b>${m.name}</b><small>${m.size}cm</small></td><td class="qty">${n}장</td><td>${won(price)}</td><td>${won(n * price)}</td></tr>`).join('');
-        $('.quote-note').textContent = cfg.regions[r].replace(/(\d+매트) (\d+장) 이하/g, '$1\u00a0$2\u00a0이하');   // "140매트 20장 이하"가 줄 중간에서 안 끊기게
+        $('.quote-table').dataset.rows = rows.length;
+        // 안내 문구의 "70매트 60장 이하, 80매트 50장 이하 …"는 견적서에 들어간 매트 것만 남김
+        // 1200*680 사이드매트 문단은 120매트가 견적서에 있을 때만
+        const has = k => rows.some(x => x.m.key === k);
+        const note = cfg.regions[r].split('\n\n').filter(s => has(120) || !s.includes('1200*680')).join('\n\n')
+            .replace(/(?:\d+매트 \d+장 이하(?:, )?)+/, t => t.split(', ').filter(p => has(parseInt(p))).join(', '));
+        $('.quote-note').textContent = note.replace(/(\d+매트) (\d+장) 이하/g, '$1\u00a0$2\u00a0이하');   // "140매트 20장 이하"가 줄 중간에서 안 끊기게
         $('.quote-wrap').hidden = $('.quote-btns').hidden = false;
         scaleQuote();
     }
@@ -936,6 +975,7 @@ function createApp(key) {
         const d = b.dataset;
         if (d.tab) showTab(d.tab);
         else if (d.act) ACTS[d.act](b);
+        else if (d.on) { setOn(matOf(d.on), !isOn(matOf(d.on))); changed(); }
         else if (d.step) { setBase(countOf(base) + +d.step); changed(); }
         else if (d.region) selectRegion(d.region);
         else if (d.msg) copyMsg(b);
@@ -945,7 +985,7 @@ function createApp(key) {
     defaults();
     const kept = session.get(estKey);
     if (kept) {
-        cfg.mats.forEach((m, i) => { countEl(m).value = kept.counts[i]; setPrice(m, kept.prices[i]); });
+        cfg.mats.forEach((m, i) => { countEl(m).value = kept.counts[i]; setPrice(m, kept.prices[i]); setOn(m, !kept.on || kept.on[i]); });
         setRefurb(kept.refurb);
     }
 
