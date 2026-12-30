@@ -480,7 +480,6 @@ const BRANDS = {
         name: '토리매트', store: 'green', color: '#F4EEDF',
         phone: '☎ 1544-0074',
         mats: [
-            { key: 70, name: '자이언트', size: '70×70', price: 36000, area: 1.96 },
             { key: 80, name: '자이언트플러스', size: '80×80', price: 50000, area: 2.56 },
             { key: 100, name: '빅토리', size: '100×100', price: 82000, area: 3.8 },
             // 빅토리아 140×100 = 우아매트 120매트 장수(80매트 ÷ 2.18) + 1장
@@ -488,7 +487,7 @@ const BRANDS = {
         ],
         // 견적서에 들어가는 지역별 안내 문구
         regions: {
-            '수도권': '70매트 60장 이하, 80매트 50장 이하, 100매트 35장 이하, 140매트 20장 이하 시공비가 10만원 발생됩니다.',
+            '수도권': '80매트 50장 이하, 100매트 35장 이하, 140매트 20장 이하 시공비가 10만원 발생됩니다.',
             '충청': '본사 직접 시공 및 전문가 시공방침에 따라 시공비, 출장비가 10만원 발생합니다.',
             '지방': '본사 직접 시공 및 전문가 시공방침에 따라 시공비, 출장비 각 10만원 발생합니다.'
         },
@@ -931,7 +930,7 @@ function createApp(key) {
         $('.quote-body').innerHTML = rows.map(({ m, n, price }) =>
             `<tr><td><b>${m.name}</b><small>${m.size}cm</small></td><td class="qty">${n}장</td><td>${won(price)}</td><td>${won(n * price)}</td></tr>`).join('');
         $('.quote-table').dataset.rows = rows.length;
-        // 안내 문구의 "70매트 60장 이하, 80매트 50장 이하 …"는 견적서에 들어간 매트 것만 남김
+        // 안내 문구의 "80매트 50장 이하, 100매트 35장 이하 …"는 견적서에 들어간 매트 것만 남김
         // 1200*680 사이드매트 문단은 120매트가 견적서에 있을 때만
         const has = k => rows.some(x => x.m.key === k);
         const note = cfg.regions[r].split('\n\n').filter(s => has(120) || !s.includes('1200*680')).join('\n\n')
@@ -984,7 +983,7 @@ function createApp(key) {
     // 처음 값: 80매트 50장·기본 단가. 이 창에서 고치던 값이 있으면 그대로 이어서
     defaults();
     const kept = session.get(estKey);
-    if (kept) {
+    if (kept && kept.counts.length === cfg.mats.length) {   // 매트 종류가 바뀌기 전에 기억한 값이면 버림
         cfg.mats.forEach((m, i) => { countEl(m).value = kept.counts[i]; setPrice(m, kept.prices[i]); setOn(m, !kept.on || kept.on[i]); });
         setRefurb(kept.refurb);
     }
